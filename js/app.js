@@ -1190,7 +1190,7 @@ function initTickerObserver() {
 /* ==========================================================================
    Instagram Featured Post / Community Config & Auto Navigation
    ========================================================================== */
-const INSTAGRAM_POST_URL = 'https://www.instagram.com/stump_score/';
+const INSTAGRAM_POST_URL = 'https://www.instagram.com/stump_score?lqvp=MWo1dmhscXhhOWY4Zg==';
 
 // Smooth-scroll into live match simulator if user arrives via shared WhatsApp links
 window.addEventListener('DOMContentLoaded', () => {

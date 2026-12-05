@@ -439,4 +439,130 @@ class CricketSimulator {
 
 document.addEventListener('DOMContentLoaded', () => {
   window.cricketSimulator = new CricketSimulator();
+  initLiveSharedMatchViewer();
 });
+
+/**
+ * Live Match Viewer Support:
+ * When opened from WhatsApp with ?matchId=<id>, polls Firebase RTDB
+ * and renders the real-time match score in the Live Demo scoreboard.
+ */
+function initLiveSharedMatchViewer() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const matchId = params.get('matchId');
+    if (!matchId) return;
+
+    const cleanId = matchId.replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!cleanId) return;
+
+    const titleEl = document.querySelector('.sim-match-title');
+    const subEl = document.querySelector('.sim-match-sub');
+    const badgeEl = document.querySelector('#demo .pulse-badge');
+    const targetTitleEl = document.querySelector('.sim-target-title');
+    const targetDetailEl = document.querySelector('.sim-target-detail');
+    const controlsEl = document.querySelector('.sim-action-controls');
+
+    const rtdbUrl = `https://cricketscorer-23ee9-default-rtdb.firebaseio.com/matches/${encodeURIComponent(cleanId)}.json`;
+
+    const formatOv = (balls) => `${Math.floor((balls || 0) / 6)}.${(balls || 0) % 6}`;
+
+    const fetchAndRenderLiveMatch = async () => {
+      try {
+        const res = await fetch(rtdbUrl, { cache: 'no-store' });
+        if (!res.ok) return;
+        const m = await res.json();
+        if (!m || typeof m !== 'object') return;
+
+        const meta = m.meta || {};
+        const teamA = meta.teamA || m.teamA || 'Team A';
+        const teamB = meta.teamB || m.teamB || 'Team B';
+        const oversLimit = Number(meta.oversLimit || m.oversLimit || 20);
+        const innNum = Number(meta.currentInnings || m.currentInningsNum || 1);
+        const inn = innNum === 2 ? (m.innings2 || {}) : (m.innings1 || {});
+        const totalRuns = Number(inn.totalRuns || 0);
+        const wickets = Number(inn.wickets || 0);
+        const ballsBowled = Number(inn.ballsBowled || 0);
+        const target = meta.target || m.target;
+        const status = meta.status || m.status || 'live';
+        const result = meta.result || m.result;
+
+        if (titleEl) titleEl.textContent = `${teamA} vs ${teamB}`;
+        if (subEl) subEl.textContent = `(${inn.battingTeam || teamA} Batting • ${oversLimit} Ov)`;
+        if (badgeEl) {
+          badgeEl.textContent = status === 'completed' ? '🏆 FINAL RESULT' : '🔴 LIVE MATCH';
+        }
+
+        const scoreEl = document.getElementById('sim-score');
+        const oversEl = document.getElementById('sim-overs');
+        const crrEl = document.getElementById('sim-crr');
+        if (scoreEl) scoreEl.textContent = `${totalRuns}/${wickets}`;
+        if (oversEl) oversEl.textContent = `${formatOv(ballsBowled)} / ${oversLimit} ov`;
+
+        const decOvers = Math.floor(ballsBowled / 6) + (ballsBowled % 6) / 6.0;
+        const crr = decOvers > 0 ? (totalRuns / decOvers).toFixed(2) : '0.00';
+        if (crrEl) crrEl.textContent = `CRR: ${crr}`;
+
+        if (targetTitleEl && targetDetailEl) {
+          if (status === 'completed' && result) {
+            targetTitleEl.textContent = '🏆 Match Complete';
+            targetDetailEl.textContent = result;
+          } else if (innNum === 2 && target) {
+            const need = Math.max(0, Number(target) - totalRuns);
+            const remBalls = Math.max(0, oversLimit * 6 - ballsBowled);
+            targetTitleEl.textContent = `🎯 Target: ${target}`;
+            targetDetailEl.textContent = `Need ${need} runs in ${remBalls} balls`;
+          } else {
+            targetTitleEl.textContent = `🏏 ${innNum === 1 ? '1st' : '2nd'} Innings`;
+            targetDetailEl.textContent = meta.tossWinner ? `${meta.tossWinner} won toss` : 'Live Broadcast';
+          }
+        }
+
+        const batsmen = Array.isArray(inn.batsmen) ? inn.batsmen : Object.values(inn.batsmen || {});
+        const striker = batsmen.find(b => b && b.name === inn.strikerId) || batsmen[0];
+        const nonStriker = batsmen.find(b => b && b.name === inn.nonStrikerId) || batsmen[1];
+
+        const sNameEl = document.getElementById('sim-striker-name');
+        const sScoreEl = document.getElementById('sim-striker-score');
+        const nsNameEl = document.getElementById('sim-nonstriker-name');
+        const nsScoreEl = document.getElementById('sim-nonstriker-score');
+        if (striker && sNameEl && sScoreEl) {
+          sNameEl.textContent = `${striker.name || 'Striker'} 🏏`;
+          sScoreEl.textContent = `${striker.runs || 0} (${striker.ballsFaced || 0})`;
+        }
+        if (nonStriker && nsNameEl && nsScoreEl) {
+          nsNameEl.textContent = nonStriker.name || 'Non-Striker';
+          nsScoreEl.textContent = `${nonStriker.runs || 0} (${nonStriker.ballsFaced || 0})`;
+        }
+
+        const stripEl = document.getElementById('sim-over-strip');
+        const ballsArr = Array.isArray(inn.balls) ? inn.balls : Object.values(inn.balls || {});
+        if (stripEl && ballsArr.length > 0) {
+          const recent = ballsArr.slice(-6);
+          stripEl.innerHTML = '';
+          recent.forEach(b => {
+            const span = document.createElement('span');
+            span.className = 'mockup-ball';
+            const label = b.isWicket ? 'W' : b.extraType === 'wide' ? 'Wd' : b.extraType === 'noball' ? 'Nb' : String(b.runs ?? 0);
+            if (label === '4') span.classList.add('four');
+            else if (label === '6') span.classList.add('six');
+            else if (label === 'W') span.classList.add('wicket');
+            else if (label === 'Wd') span.classList.add('extra');
+            else if (label === 'Nb') span.classList.add('noball');
+            span.textContent = label;
+            stripEl.appendChild(span);
+          });
+        }
+
+        if (controlsEl && !controlsEl.dataset.liveNoticeAdded) {
+          controlsEl.dataset.liveNoticeAdded = '1';
+          const demoSection = document.getElementById('demo');
+          if (demoSection) demoSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch (_) {}
+    };
+
+    fetchAndRenderLiveMatch();
+    setInterval(fetchAndRenderLiveMatch, 4000);
+  } catch (_) {}
+}
