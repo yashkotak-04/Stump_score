@@ -43,10 +43,10 @@
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
   <!-- Custom Stadium Design System & Components -->
-  <link rel="stylesheet" href="css/style.css?v=4.0.0">
-  <link rel="stylesheet" href="css/components.css?v=4.0.0">
-  <link rel="stylesheet" href="css/ai-assistant.css?v=2.7.0">
-  <link rel="stylesheet" href="css/mobile-fixes.css?v=2.6.0">
+  <link rel="stylesheet" href="css/style.css?v=4.2.0">
+  <link rel="stylesheet" href="css/components.css?v=4.2.0">
+  <link rel="stylesheet" href="css/ai-assistant.css?v=2.8.0">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=2.7.0">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/icon/app_icon.png">
@@ -77,7 +77,7 @@
             <li class="nav-menu-mobile-btn">
               <a href="downloads/stumpscore-release.apk" download="stumpscore-release.apk"
                 class="btn btn-primary-android btn-sm js-download-apk" style="width: 100%;">
-                <span>📥 Download APK (v1.0.3)</span>
+                <span>📥 Download APK (v1.0.4)</span>
               </a>
             </li>
           </ul>
@@ -129,21 +129,20 @@
     </div>
   </header>
 
-  <!-- Live Marquee Status Ticker -->
+  <!-- Live Marquee Status Ticker (Hydrated from StumpScore Live App Matches) -->
   <div class="live-status-ticker" aria-label="Live Match Status Ticker">
-    <div class="ticker-track">
-      <div class="ticker-item"><span class="ticker-pill">LIVE NOW</span> <strong>India vs Australia</strong> — 184/4
-        (18.2 ov) CRR 10.03 • V. Kohli 82*(53)</div>
-      <div class="ticker-item">🏆 <strong>Premier League 2026</strong>: Royal Challengers Top Group A (+1.450 NRR)</div>
-      <div class="ticker-item">⚡ <strong>App v1.0.3 Ready</strong>: Offline Guest Scoring • ICC DLS & NRR • Instant
-        1080p Poster Export</div>
-      <div class="ticker-item"><span class="ticker-pill">LIVE NOW</span> <strong>India vs Australia</strong> — 184/4
-        (18.2 ov) CRR 10.03 • V. Kohli 82*(53)</div>
-      <div class="ticker-item">🏆 <strong>Premier League 2026</strong>: Royal Challengers Top Group A (+1.450 NRR)</div>
-      <div class="ticker-item">⚡ <strong>App v1.0.3 Ready</strong>: Offline Guest Scoring • ICC DLS & NRR • Instant
-        1080p Poster Export</div>
+    <div class="ticker-track" id="live-ticker-track">
+      <div class="ticker-item"><span class="ticker-pill">LIVE FEED</span> Connecting to active matches running in <strong>StumpScore App</strong>...</div>
+      <div class="ticker-item"><span class="ticker-pill">LIVE FEED</span> Connecting to active matches running in <strong>StumpScore App</strong>...</div>
     </div>
   </div>
+
+  <!-- Dedicated Zero-Install Live Broadcast Scorecard Viewer (?matchId=<id>) -->
+  <section id="live-score" class="live-broadcast-section" style="display: none;" aria-live="polite">
+    <div class="container">
+      <div id="live-viewer-body" class="live-viewer-card"></div>
+    </div>
+  </section>
 
   <!-- ==========================================================================
        2. Hero Section
@@ -1024,16 +1023,15 @@
        ========================================================================== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4 mb-4">
-        <div class="col-12 col-md-6 col-lg-4">
+      <div class="row g-4 gy-4 align-items-start">
+        <div class="col-12 col-lg-4 footer-col">
           <div class="brand-logo mb-3">
             <img src="assets/icon/app_icon.png" alt="StumpScore Logo" class="brand-icon-img" width="38" height="38"
               loading="lazy" decoding="async">
             <span>Stump<span class="gradient-text-green">Score</span></span>
           </div>
-          <p
-            style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; max-width: 320px; font-weight: 500;">
-            The smartest cricket scoring & live tournament companion app for players, umpires, and fans.
+          <p class="footer-brand-desc">
+            Broadcast-grade live cricket scoring, tournaments, ICC Net Run Rate tables, and 1080p match posters built for club umpires, teams, and fans.
           </p>
           <div class="footer-social-row mt-3">
             <a href="https://www.instagram.com/stump_score?lqvp=MWo1dmhscXhhOWY4Zg==" target="_blank"
@@ -1054,69 +1052,63 @@
               </svg>
               <span>Follow @stump_score</span>
             </a>
+            <span class="footer-status-indicator">● Live Sync Online</span>
           </div>
         </div>
 
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Navigation</h4>
+        <div class="col-6 col-sm-4 col-lg-2 footer-col">
+          <h4>Explore</h4>
           <ul class="footer-links">
             <li><a href="#hero" class="footer-link">Home</a></li>
             <li><a href="#features" class="footer-link">Features</a></li>
-            <li><a href="#demo" class="footer-link">Interactive Demo</a></li>
+            <li><a href="#demo" class="footer-link">Live Simulator</a></li>
             <li><a href="#poster-studio" class="footer-link">Poster Studio</a></li>
             <li><a href="#install" class="footer-link">Install Guide</a></li>
           </ul>
         </div>
 
-        <div class="col-6 col-md-3 col-lg-3">
-          <h4>Downloads & Apps</h4>
+        <div class="col-6 col-sm-4 col-lg-3 footer-col">
+          <h4>Downloads</h4>
           <ul class="footer-links">
             <li><a href="downloads/stumpscore-release.apk" download="stumpscore-release.apk"
-                class="footer-link js-download-apk">Android APK (v1.0.3)</a></li>
+                class="footer-link js-download-apk">Android APK (v1.0.4)</a></li>
             <li><a href="javascript:void(0);" data-modal-target="modal-ios-install" class="footer-link js-open-modal"
-                onclick="window.openStumpModal && window.openStumpModal('modal-ios-install', event)">Apple iOS App
-                (PWA)</a></li>
+                onclick="window.openStumpModal && window.openStumpModal('modal-ios-install', event)">Apple iOS App (PWA)</a></li>
             <li><a href="javascript:void(0);" data-modal-target="modal-ios-testflight" class="footer-link js-open-modal"
-                onclick="window.openStumpModal && window.openStumpModal('modal-ios-testflight', event)">iOS TestFlight
-                Beta</a></li>
+                onclick="window.openStumpModal && window.openStumpModal('modal-ios-testflight', event)">iOS TestFlight Beta</a></li>
             <li><a href="#specs" class="footer-link">System Requirements</a></li>
           </ul>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-3">
-          <h4>Legal & Support</h4>
+        <div class="col-12 col-sm-4 col-lg-3 footer-col">
+          <h4>Support &amp; Legal</h4>
           <ul class="footer-links">
             <li><a href="https://www.instagram.com/stump_score?lqvp=MWo1dmhscXhhOWY4Zg==" target="_blank"
-                rel="noopener noreferrer" class="footer-link"><span class="insta-gradient-dot">●</span> Follow on
-                Instagram</a></li>
+                rel="noopener noreferrer" class="footer-link"><span class="insta-gradient-dot">●</span> @stump_score on Instagram</a></li>
             <li><a href="javascript:void(0);" data-modal-target="modal-contact" class="footer-link js-open-modal"
-                onclick="window.openStumpModal && window.openStumpModal('modal-contact', event)">Contact Developer</a>
-            </li>
-            <li><a href="#" class="footer-link">Privacy Policy</a></li>
-            <li><a href="#" class="footer-link">Terms of Service</a></li>
-            <li><span class="footer-link" style="color: var(--pitch-green); font-weight: bold;">● Live Server
-                Online</span></li>
+                onclick="window.openStumpModal && window.openStumpModal('modal-contact', event)">Contact Developer</a></li>
+            <li><a href="javascript:void(0);" data-modal-target="modal-privacy" class="footer-link js-open-modal"
+                onclick="window.openStumpModal && window.openStumpModal('modal-privacy', event)">Privacy Policy</a></li>
+            <li><a href="javascript:void(0);" data-modal-target="modal-terms" class="footer-link js-open-modal"
+                onclick="window.openStumpModal && window.openStumpModal('modal-terms', event)">Terms of Service</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 StumpScore Engine. All Rights Reserved. Built with Pride for Cricket Lovers.</div>
-        <div style="display: flex; gap: 16px; align-items: center;">
-          <span>Made with ❤️ for Cricket</span>
-          <span>•</span>
-          <a href="#hero" class="footer-link" style="font-weight: 700; color: var(--pitch-green);">Back to Top ↑</a>
+        <div>© 2026 <strong>StumpScore</strong> Engine • Crafted by Yash Kotak for Cricket Lovers.</div>
+        <div class="footer-bottom-meta">
+          <span class="footer-version-tag">v1.0.4</span>
+          <a href="#hero" class="footer-link" style="color: var(--pitch-green);">Back to Top ↑</a>
         </div>
       </div>
 
       <!-- Cricket API Terms Data-Source Attribution -->
-      <div class="footer-api-attribution"
-        style="text-align: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.78rem; color: var(--text-muted);">
-        🏏 Real-time live scores powered by licensed Cricket Data API (<a href="https://cricketdata.org" target="_blank"
+      <div class="footer-api-attribution">
+        🏏 Real-time cloud scorecards synced via StumpScore Cloud &amp; live cricket endpoints (<a href="https://cricketdata.org" target="_blank"
           rel="noopener noreferrer" style="color: var(--pitch-green); text-decoration: underline;">CricketData.org</a> /
         <a href="https://cricapi.com" target="_blank" rel="noopener noreferrer"
-          style="color: var(--pitch-green); text-decoration: underline;">CricAPI</a>). All official match stats cached
-        for low latency and high reliability.
+          style="color: var(--pitch-green); text-decoration: underline;">CricAPI</a>). Built for instant browser &amp; mobile viewing.
       </div>
     </div>
   </footer>
@@ -1221,9 +1213,9 @@
         </div>
         <h3 style="font-size: 1.45rem; font-weight: 900; margin-top: 8px;">StumpScore APK Download</h3>
         <div class="modal-version-pill">
-          <span>● Build v1.0.1</span>
+          <span>● Build v1.0.4</span>
           <span>•</span>
-          <span>74.6 MB</span>
+          <span>~72 MB</span>
           <span>•</span>
           <span>Android 7.0+</span>
         </div>
@@ -1547,10 +1539,37 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
 
+  <!-- Modal 5: Privacy Policy & Terms -->
+  <div class="modal-overlay" id="modal-privacy" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close-btn js-modal-close" aria-label="Close dialog">✕</button>
+      <h3 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 10px;">🔒 Privacy Policy</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+        StumpScore stores match scores, squad lineups, and optional player avatars securely to power live shared scorecards and career statistics. We do not sell user data or serve third-party ads.
+      </p>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+        For data deletion or support queries, contact <strong>Stump_score@gmail.com</strong>.
+      </p>
+      <button type="button" class="btn btn-primary-android js-modal-close" style="width: 100%; margin-top: 8px;">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-terms" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close-btn js-modal-close" aria-label="Close dialog">✕</button>
+      <h3 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 10px;">📜 Terms of Service</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+        StumpScore is provided free of charge for grassroots clubs, academies, umpires, and cricket enthusiasts. Shared live match links allow spectators to view live scorecards in any browser without installing the app.
+      </p>
+      <button type="button" class="btn btn-primary-android js-modal-close" style="width: 100%; margin-top: 8px;">Close</button>
+    </div>
+  </div>
+
   <!-- Application Logic & Live Cricket Simulator (Deferred for High Performance) -->
-  <script src="js/simulator.js?v=4.0.0" defer></script>
-  <script src="js/app.js?v=4.1.0" defer></script>
-  <script src="js/ai-assistant.js?v=2.8.0" defer></script>
+  <script src="js/simulator.js?v=4.2.0" defer></script>
+  <script src="js/live-matches.js?v=1.0.0" defer></script>
+  <script src="js/app.js?v=4.2.0" defer></script>
+  <script src="js/ai-assistant.js?v=3.0.0" defer></script>
 </body>
 
 </html>

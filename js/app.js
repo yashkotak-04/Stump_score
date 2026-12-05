@@ -1192,16 +1192,19 @@ function initTickerObserver() {
    ========================================================================== */
 const INSTAGRAM_POST_URL = 'https://www.instagram.com/stump_score?lqvp=MWo1dmhscXhhOWY4Zg==';
 
-// Smooth-scroll into live match simulator if user arrives via shared WhatsApp links
+// Smooth-scroll into live match simulator only when opening demo directly without a shared matchId
 window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const hasSharedMatch = params.has('matchId') || params.has('match') || params.has('live');
+  if (hasSharedMatch) return;
+
   const hash = window.location.hash;
   const path = window.location.pathname.toLowerCase();
-  if (hash === '#demo' || path.endsWith('/demo') || path.endsWith('/live') || path.endsWith('/scorecard')) {
+  if (hash === '#demo' || path.endsWith('/demo')) {
     setTimeout(() => {
       const demoSection = document.getElementById('demo');
       if (demoSection) {
         demoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Flash pulse highlight around scoreboard
         const simScreen = demoSection.querySelector('.sim-scoreboard-screen');
         if (simScreen) {
           simScreen.style.boxShadow = '0 0 35px rgba(0, 230, 118, 0.6)';

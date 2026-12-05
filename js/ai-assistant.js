@@ -137,13 +137,13 @@ class StumpAIAssistant {
       {
         id: 'q14_platforms_supported',
         keywords: ['platforms', 'devices', 'android or ios', 'iphone', 'windows', 'operating system', 'support'],
-        response: 'StumpScore is available across all major devices:\n• **Android:** Downloadable APK (v1.0.1) with offline scoring support.\n• **Apple iOS:** Full PWA experience via Safari "Add to Home Screen" & TestFlight Beta.\n• **Web & Desktop:** Responsive web browser access on any tablet or computer.\n\nWhich device are you planning to use?',
-        chips: ['How do I install on Android?', 'How do I install on iPhone?', 'Latest version']
+        response: 'StumpScore is available across all major devices:\n• **Android:** Downloadable APK (v1.0.4) with offline scoring support.\n• **Apple iOS:** Full PWA experience via Safari "Add to Home Screen" & TestFlight Beta.\n• **Web Live Viewer:** Anyone can watch shared live scorecards in any browser without installing the app!\n\nWhich device are you planning to use?',
+        chips: ['How do I install on Android?', 'How do I install on iPhone?', 'Watch Live Scorecard']
       },
       {
         id: 'q15_latest_version',
         keywords: ['latest version', 'current version', 'build number', 'update', 'version'],
-        response: 'The latest stable release is **v1.0.1** with high-contrast stadium visuals, ICC Net Run Rate engine, live batting partnerships, and 1080p poster exports.\n\nWould you like the direct download link for Android?',
+        response: 'The latest release is **v1.0.4** featuring broadcast-grade live web scorecards (no install required for spectators), real-time app ticker, improved 3D Toss Arena with realistic coin sound & voice, optional player face capture, ICC NRR tables, and 1080p poster exports.',
         chips: ['Where can I download it?', 'How do I install on Android?', 'Is StumpScore free?']
       },
       {
@@ -365,6 +365,116 @@ class StumpAIAssistant {
         keywords: ['social media', 'instagram', 'insta', 'follow on instagram', '@stump_score', 'do you have social media', 'instagram link', 'insta link', 'ig link', 'ig', 'handle', 'page', 'instagram account', 'follow', 'socials', 'connect on instagram', 'insta id', 'instagram id', 'insta account'],
         response: `We would be delighted to have you join our cricket community! 🏏✨\n\nYou can connect with us directly on Instagram at [@stump_score](https://www.instagram.com/stump_score?lqvp=MWo1dmhscXhhOWY4Zg==):\n• 🚀 Instant announcements & new features\n• 📊 Cricket scoring tips & umpire guides\n• 🏆 Grassroots tournament highlights\n• 💬 Direct feedback & community discussions\n\n[instagram-card:https://www.instagram.com/stump_score?lqvp=MWo1dmhscXhhOWY4Zg==]\n\nFeel free to send us a direct message anytime. How else may I assist you today?`,
         chips: ['How can I contact creator?', 'Try Live Demo', 'What is StumpScore?']
+      },
+
+      // Section H: Deep Cricket Laws, Dismissals & Rules
+      {
+        id: 'c1_lbw_rule',
+        keywords: ['lbw', 'leg before wicket', '4 lbw conditions', 'pitched outside leg', 'impact outside off', 'umpires call'],
+        response: '**LBW (Leg Before Wicket)** occurs when the ball hits any part of the batter’s body (usually pads) without first hitting the bat. Out conditions:\n1. **Delivery:** Must be a fair delivery (not a no-ball).\n2. **Pitching:** Must pitch in line with the stumps or on the off side (never outside leg stump).\n3. **Impact:** Must hit the batter in line between wicket and wicket (or outside off if playing no genuine shot).\n4. **Wickets:** The ball would have gone on to hit the stumps.',
+        chips: ['Modes of Dismissal', 'What is a No-Ball?', 'What is Free Hit?']
+      },
+      {
+        id: 'c2_bowled_caught_stumped',
+        keywords: ['bowled', 'caught', 'stumped', 'hit wicket', 'clean bowled', 'stumping rule'],
+        response: '**Key Cricket Dismissals:**\n• **Bowled:** The ball hits the stumps directly (even via bat/body) and dislodges at least one bail (cannot occur off a No-Ball).\n• **Caught:** Batter hits the ball onto bat or glove holding the bat, and a fielder catches it cleanly before it touches the ground (cannot occur off a No-Ball).\n• **Stumped:** Wicketkeeper breaks the stumps while the batter steps out of the popping crease without attempting a run (can occur off a Wide, NOT off a No-Ball).\n• **Hit Wicket:** Batter breaks their own stumps with bat or body while playing the ball or setting off for the first run.',
+        chips: ['LBW Rule', 'Run Out Rule', 'Mankad / Non-Striker Run Out']
+      },
+      {
+        id: 'c3_rare_dismissals',
+        keywords: ['mankad', 'obstructing the field', 'timed out', 'hit the ball twice', 'retired out', 'retired hurt', 'handled the ball', 'unusual dismissal'],
+        response: '**Rare & Tactical Cricket Dismissals:**\n• **Non-Striker Run Out (formerly Mankad):** Legal Law 38 dismissal when the bowler runs out a non-striker leaving their crease before the ball is released.\n• **Timed Out:** New batter fails to reach the crease ready to face the ball within 2–3 minutes (varies by format).\n• **Obstructing the Field:** Batter willfully distracts or blocks fielders by word or action.\n• **Hit the Ball Twice:** Batter intentionally hits the ball a second time, except solely to guard their stumps.\n• **Retired Hurt vs Retired Out:** Injured batters who leave are *Retired Hurt* and may resume; leaving without injury/umpire consent is *Retired Out*.',
+        chips: ['Run Out Rules', 'Dead Ball Rules', 'ICC Laws of Cricket']
+      },
+      {
+        id: 'c4_wide_noball_freehit',
+        keywords: ['what is wide ball', 'wide rule', 'no ball rule', 'overstepping', 'beamer', 'waist high full toss', 'free hit rules', 'what happens on free hit'],
+        response: '**Wides, No-Balls & Free Hits:**\n• **Wide Ball (+1 extra, re-bowled):** Ball passes too far wide of the batter to hit with a normal cricket shot. Batter can only be out Run Out, Stumped, Hit Wicket, or Obstructing the Field.\n• **No-Ball (+1 extra, re-bowled):** Bowler oversteps the front popping crease, bowls an illegal waist-high full toss, exceeds bouncer limit, or breaks fielding circle rules.\n• **Free Hit:** Follows every No-Ball in white-ball cricket (T20/ODI). On a Free Hit, the batter can **only** be out *Run Out*, *Hit the Ball Twice*, or *Obstructing the Field*.',
+        chips: ['Bye vs Leg Bye', 'Penalty Runs', 'Powerplay Rules']
+      },
+      {
+        id: 'c5_bye_vs_legbye',
+        keywords: ['difference between bye and leg bye', 'leg bye', 'what is bye', 'extras in cricket', 'sundries'],
+        response: '**Extras Breakdown — Bye vs Leg Bye:**\n• **Bye (B):** Runs scored when the ball passes both the batter’s bat and body without touching either, and batters run or the ball reaches the boundary.\n• **Leg Bye (LB):** Runs scored when the ball deflects off the batter’s body (pad, thigh, arm—not gloves holding the bat) AND the batter offered a genuine shot or tried to evade the ball. Neither counts toward the batter or bowler’s conceded runs, though both add to the team total.',
+        chips: ['Overthrows Rule', 'Wide & No-Ball', 'Strike Rate Formula']
+      },
+      {
+        id: 'c6_super_over',
+        keywords: ['super over', 'tie breaker', 'match tied', 'if super over ties', 'super over rules'],
+        response: '**Super Over Rules (T20 / ODI Tie-Breaker):**\n1. When scores finish level, each team bats **1 extra over (6 legal balls)**.\n2. Batting team may lose **at most 2 wickets** (losing 2 ends the Super Over immediately).\n3. Team batting second in the main match bats **first** in the Super Over.\n4. Under current ICC rules, if a Super Over also ends tied, **another Super Over** is played until a clear winner emerges (boundary countback is no longer used).',
+        chips: ['DLS Method', 'Net Run Rate Formula', 'Powerplay Rules']
+      },
+      {
+        id: 'c7_powerplay_rules',
+        keywords: ['powerplay', 'fielding restrictions', '30 yard circle', 'p1 p2 p3', 'how many fielders outside'],
+        response: '**Powerplay & Fielding Circle Rules:**\n• **T20 Cricket:** Overs 1–6 are Mandatory Powerplay with **max 2 fielders** allowed outside the 30-yard circle. After over 6, **max 5 fielders** may stand outside.\n• **ODI Cricket (50 Ov):** Split into 3 phases: **P1 (Ov 1–10):** max 2 outside; **P2 (Ov 11–40):** max 4 outside; **P3 (Ov 41–50):** max 5 outside the 30-yard circle.\n• Always: **Max 5 fielders** on the leg side at any moment (and max 2 behind square leg).',
+        chips: ['Super Over Rules', 'No-Ball Rules', 'ODI vs T20']
+      },
+      {
+        id: 'c8_formats_test_odi_t20',
+        keywords: ['formats of cricket', 'test cricket', 'odi cricket', 't20', 'follow on', 'declaration', 'difference between test odi t20', 'how many overs'],
+        response: '**The Three International Cricket Formats:**\n• **Test Match:** Up to 5 days, unlimited overs, two innings per team, red/pink ball, white clothing. Teams can **declare** an innings closed, or enforce a **follow-on** if leading by 200+ runs (150 in 3/4-day games).\n• **ODI (One Day International):** 50 overs per side, white ball, coloured kits, max 10 overs per bowler.\n• **T20 (Twenty20):** Fast-paced 20 overs per side, max 4 overs per bowler.',
+        chips: ['Super Over Rules', 'Powerplay Rules', 'DLS Method']
+      },
+      {
+        id: 'c9_cricket_formulas',
+        keywords: ['formula', 'strike rate', 'economy rate', 'batting average', 'bowling average', 'run rate', 'crr', 'rrr', 'how is nrr calculated', 'nrr formula'],
+        response: '**Essential Cricket Statistics Formulas:**\n• **Strike Rate (Batting):** `(Runs / Balls Faced) × 100`\n• **Batting Average:** `Total Runs / Times Dismissed`\n• **Economy Rate (Bowling):** `Runs Conceded / Overs Bowled`\n• **Bowling Average:** `Runs Conceded / Wickets Taken`\n• **Bowling Strike Rate:** `Balls Bowled / Wickets Taken`\n• **Current Run Rate (CRR):** `Total Runs / Overs Bowled`\n• **Net Run Rate (NRR):** `(Total Runs Scored / Overs Faced) - (Total Runs Conceded / Overs Bowled)` *(Note: Under ICC rules, an all-out team counts full allotted overs!)*\n\n*Tip: You can also ask me directly, e.g. "Calculate strike rate for 45 runs in 24 balls"!*',
+        chips: ['ICC All-Out Rule', 'Calculate NRR', 'Live Demo']
+      },
+      {
+        id: 'c10_dls_rain_rule',
+        keywords: ['duckworth lewis', 'dls formula', 'par score', 'rain interruption', 'reduced overs', 'how dls works'],
+        response: '**Duckworth-Lewis-Stern (DLS) Method:**\nDLS sets fair revised targets in rain-affected limited-overs matches based on a team’s **remaining resources** — a mathematical percentage combining **(a) overs remaining** and **(b) wickets in hand**.\n\nIf play cannot resume, the chasing team compares its score against the **DLS Par Score** at that exact ball; scoring 1+ run ahead of par wins via DLS.',
+        chips: ['Net Run Rate Formula', 'Super Over Rules', 'Penalty Runs']
+      },
+      {
+        id: 'c11_bowling_deliveries',
+        keywords: ['yorker', 'bouncer', 'googly', 'doosra', 'carrom ball', 'reverse swing', 'cutter', 'knuckle ball', 'swing bowling', 'types of bowling', 'chinaman', 'arm ball'],
+        response: '**Classic Cricket Bowling Variations:**\n• **Fast/Pace:** *Yorker* (pitches right at batter’s toes/popping crease), *Bouncer* (short pitch rising to chest/head), *Inswinger / Outswinger* (late sideways movement using shiny/rough ball sides), *Reverse Swing* (older ball swinging sharply toward shiny side at high pace), *Cutters & Knuckle Ball* (pace-off variations).\n• **Spin:** *Googly / Wrong’un* (leg-spinner turns the ball *into* right-hander), *Doosra* (off-spinner spins *away*), *Carrom Ball* (flicked via middle finger), *Arm Ball* (goes straight with seam).',
+        chips: ['Batting Shots', 'Fielding Positions', 'StumpScore Scoring']
+      },
+      {
+        id: 'c12_batting_shots_terms',
+        keywords: ['cover drive', 'pull shot', 'hook shot', 'sweep', 'reverse sweep', 'scoop', 'dilscoop', 'helicopter shot', 'golden duck', 'diamond duck', 'nervous nineties', 'hat trick', 'maiden over', 'nightwatchman'],
+        response: '**Iconic Cricket Shots & Terminology:**\n• **Shots:** *Cover Drive* (graceful off-side drive), *Pull / Hook* (attacking short balls to leg side), *Sweep / Reverse Sweep* (kneeling against spin), *Dilscoop / Ramp* (scooping over keeper), *Helicopter Shot* (whipped wrist finish popularised by MS Dhoni).\n• **Terms:** *Golden Duck* (out 1st ball), *Diamond Duck* (out without facing a legal ball), *Hat-Trick* (3 wickets in 3 consecutive deliveries), *Maiden Over* (0 runs conceded off the bat/by bowler in an over), *Nightwatchman* (lower-order batter sent late in day of Test match).',
+        chips: ['Bowling Variations', 'Fielding Positions', 'Cricket Formulas']
+      },
+      {
+        id: 'c13_fielding_positions',
+        keywords: ['fielding positions', 'slip', 'gully', 'silly point', 'third man', 'fine leg', 'deep extra cover', 'cow corner', 'long on', 'long off', 'square leg', 'mid wicket'],
+        response: '**Key Cricket Fielding Positions (for a right-hand batter):**\n• **Behind Square (Off Side):** Wicketkeeper, Slips (1st–4th), Gully, Fly Slip, Third Man.\n• **In Front of Square (Off Side):** Point, Backward Point, Cover, Extra Cover, Mid-off, Long-off.\n• **In Front of Square (Leg/On Side):** Mid-on, Long-on, Mid-wicket, Deep Mid-wicket, Cow Corner.\n• **Behind Square (Leg Side):** Square Leg, Fine Leg, Leg Slip, Deep Backward Square Leg.',
+        chips: ['Powerplay Rules', 'Bowling Variations', 'Pitch & Stumps Dimensions']
+      },
+      {
+        id: 'c14_ground_equipment',
+        keywords: ['pitch length', '22 yards', 'stumps height', 'ball weight', 'crease', 'popping crease', 'bat size', 'ground dimensions', 'boundary distance'],
+        response: '**Official Cricket Pitch & Equipment Specifications:**\n• **Pitch Length:** 22 yards (20.12 meters) between wickets.\n• **Stumps:** 28 inches (71.1 cm) tall; total width of 3 stumps is 9 inches (22.86 cm).\n• **Creases:** Popping crease is 4 feet (1.22 m) in front of the bowling crease.\n• **Cricket Ball:** Weight 155.9g–163g (Men’s); Red (Tests), White (ODI/T20), Pink (Day-Night Tests).\n• **Cricket Bat:** Max length 38 inches (96.5 cm), max width 4.25 inches (10.8 cm).',
+        chips: ['Umpire Signals', 'Cricket Formats', 'Scoring Rules']
+      },
+      {
+        id: 'c15_umpire_signals',
+        keywords: ['umpire signals', 'signal for four', 'signal for six', 'dead ball signal', 'tv umpire', 'short run', 'umpire gestures'],
+        response: '**Standard Cricket Umpire Signals:**\n• **Out:** Raised index finger above the head.\n• **Six:** Both arms raised straight overhead.\n• **Four:** Sweeping arm wave horizontally across the chest.\n• **Wide:** Both arms stretched out horizontally.\n• **No-Ball:** One arm held out horizontally at shoulder height.\n• **Free Hit:** Circling one raised index finger overhead.\n• **Bye / Leg Bye:** Open palm raised overhead (Bye) vs tapping raised knee (Leg Bye).\n• **Third Umpire / DRS:** Drawing a rectangle box in the air.',
+        chips: ['LBW Rule', 'Dead Ball', 'Penalty Runs']
+      },
+      {
+        id: 'c16_drs_review',
+        keywords: ['drs', 'decision review system', 'ultraedge', 'snicko', 'ball tracking', 'hawkeye', 'soft signal'],
+        response: '**DRS (Decision Review System):**\nCaptains can challenge on-field umpire calls within 15 seconds using:\n• **UltraEdge / Snickometer:** Audio waveform checking bat/pad contact.\n• **Ball Tracking (Hawk-Eye):** Predicts trajectory for LBW.\n• **Hot Spot:** Thermal imaging of impact.\nIf a review stays "Umpire’s Call", the original on-field decision stands and the team retains its review.',
+        chips: ['LBW Rule', 'Umpire Signals', 'Cricket Formats']
+      },
+      {
+        id: 'c17_history_basics',
+        keywords: ['how many players play', '11 players', 'who is father of cricket', 'oldest cricket club', 'mcc', 'lords', 'ashes', 'world cup', 'icc', 'overthrows'],
+        response: '**Cricket Essentials & History Highlights:**\n• **Team Size:** 11 players per side in official matches (grassroots StumpScore supports **5 to 11 players**).\n• **Governing Body:** International Cricket Council (**ICC**), headquartered in Dubai; Laws maintained by **MCC (Lord’s, London)**.\n• **Overthrows:** Runs already completed before the throw + runs scored after an overthrow count toward the batter if they crossed before release.\n• **The Ashes:** Biennial Test rivalry between England and Australia started in 1882.',
+        chips: ['Squad Size in StumpScore', 'Cricket Formats', 'Umpire Signals']
+      },
+      {
+        id: 'c18_live_share_web',
+        keywords: ['share live score', 'watch live score', 'share scorecard', 'whatsapp share link', 'without installing', 'view online', 'web scorecard'],
+        response: 'When you tap **Share Live Score** inside the StumpScore app, it creates a direct web link (`stumpscore.vercel.app/?matchId=...`) that opens the full **live scorecard directly in any phone browser — no app download needed!**\n\nAll active matches also stream automatically in the live status ticker at the top of this page.',
+        chips: ['How does scoring work?', 'Live Demo', 'Download APK']
       }
     ];
   }
@@ -785,15 +895,39 @@ class StumpAIAssistant {
       }
     }
 
-    // 3. Fallback to Instant Smart Offline Knowledge Base (0ms lag, viva guarantee)
-    setTimeout(() => {
-      try {
-        const match = this.findBestLocalMatch(queryText);
-        this.renderAssistantResponse(match.response, match.chips);
-      } catch (err) {
-        this.renderAssistantError(queryText);
+    // 3. Smart Built-In Cricket Calculator, Knowledge Match & Open Online Cricket Lookup
+    try {
+      const calcAnswer = this.tryComputeCricketMath(queryText);
+      if (calcAnswer) {
+        setTimeout(() => {
+          this.renderAssistantResponse(calcAnswer.response, calcAnswer.chips);
+        }, 280);
+        return;
       }
-    }, 380); // slight natural typing cadence
+
+      const matchResult = this.findBestLocalMatch(queryText);
+      if (matchResult && matchResult.confidence >= 12) {
+        setTimeout(() => {
+          this.renderAssistantResponse(matchResult.item.response, matchResult.item.chips);
+        }, 320);
+        return;
+      }
+
+      // If not strongly matched locally, try free Wikipedia Cricket & General Knowledge Lookup (no key required!)
+      if (navigator.onLine) {
+        const wikiAnswer = await this.queryCricketEncyclopediaOnline(queryText);
+        if (wikiAnswer) {
+          this.renderAssistantResponse(wikiAnswer.response, wikiAnswer.chips);
+          return;
+        }
+      }
+
+      // Smart local composer / graceful response (no rigid "only 50 questions" wall)
+      const fallback = this.buildSmartFallbackResponse(queryText, matchResult ? matchResult.item : null);
+      this.renderAssistantResponse(fallback.response, fallback.chips);
+    } catch (err) {
+      this.renderAssistantError(queryText);
+    }
   }
 
   renderAssistantError(originalQuery) {
@@ -819,61 +953,139 @@ class StumpAIAssistant {
   }
 
   /* --------------------------------------------------------------------------
-     7. Intelligent Local Knowledge Matcher (Fuzzy Keyword Scoring)
+     7. Live Cricket Formula Calculator & Semantic Matcher
      -------------------------------------------------------------------------- */
+  tryComputeCricketMath(rawQuery) {
+    const q = (rawQuery || '').toLowerCase();
+    const nums = (q.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+    if (nums.length < 2) return null;
+
+    if (/(strike rate|\bsr\b)/i.test(q)) {
+      const runs = nums[0];
+      const balls = nums[1];
+      if (balls > 0) {
+        const sr = ((runs / balls) * 100).toFixed(2);
+        return {
+          response: `📊 **Strike Rate Calculation:**\n• Runs: **${runs}** | Balls Faced: **${balls}**\n• Formula: \`(${runs} ÷ ${balls}) × 100\` = **${sr}**`,
+          chips: ['Cricket Formulas', 'Economy Rate Formula', 'What is NRR?']
+        };
+      }
+    }
+
+    if (/(economy|\becon\b)/i.test(q)) {
+      const runs = nums[0];
+      const ovRaw = nums[1];
+      const wholeOv = Math.floor(ovRaw);
+      const partBalls = Math.round((ovRaw - wholeOv) * 10);
+      const decOvers = partBalls > 0 && partBalls < 6 ? wholeOv + partBalls / 6 : ovRaw;
+      if (decOvers > 0) {
+        const econ = (runs / decOvers).toFixed(2);
+        return {
+          response: `🎯 **Bowling Economy Rate Calculation:**\n• Runs Conceded: **${runs}** | Overs: **${ovRaw}**\n• Economy Rate: **${econ} runs per over**`,
+          chips: ['Cricket Formulas', 'Bowling Average', 'Strike Rate Formula']
+        };
+      }
+    }
+
+    if (/(required run rate|\brrr\b|run rate|\bcrr\b)/i.test(q)) {
+      const runs = nums[0];
+      const unit = nums[1];
+      const isBalls = /ball/i.test(q);
+      const overs = isBalls ? unit / 6 : (Math.floor(unit) + (Math.round((unit - Math.floor(unit)) * 10) / 6));
+      if (overs > 0) {
+        const rr = (runs / overs).toFixed(2);
+        return {
+          response: `⚡ **Run Rate Calculation:**\n• Runs: **${runs}** in **${unit} ${isBalls ? 'balls' : 'overs'}**\n• Run Rate: **${rr} runs/over**`,
+          chips: ['Net Run Rate Formula', 'Super Over Rules', 'Live Demo']
+        };
+      }
+    }
+
+    return null;
+  }
+
+  normalizeCricketTokens(text) {
+    const synonyms = {
+      lbw: 'leg before wicket',
+      sr: 'strike rate',
+      econ: 'economy rate',
+      nrr: 'net run rate',
+      dls: 'duckworth lewis',
+      fk: 'free hit',
+      fh: 'free hit',
+      ov: 'over',
+      wk: 'wicket',
+      wkts: 'wickets',
+      bat: 'batting',
+      bowl: 'bowling',
+      keeper: 'wicketkeeper',
+      wkkeeper: 'wicketkeeper',
+      mankading: 'mankad'
+    };
+
+    let expanded = (text || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    Object.keys(synonyms).forEach(k => {
+      expanded = expanded.replace(new RegExp(`\\b${k}\\b`, 'g'), `${k} ${synonyms[k]}`);
+    });
+    return expanded;
+  }
+
   findBestLocalMatch(query) {
     const rawQuery = (query || '').trim();
-    const cleanQuery = rawQuery.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim();
+    const cleanQuery = this.normalizeCricketTokens(rawQuery);
     const queryTokens = cleanQuery.split(/\s+/).filter(t => t.length > 1);
 
     // 1. Guard personal info about Yash Kotak
     const privateKeywords = ['phone number', 'phone', 'address', 'where does he live', 'salary', 'education', 'college', 'private', 'girlfriend', 'personal life', 'age', 'qualification', 'degree'];
     if (privateKeywords.some(pk => cleanQuery.includes(pk)) && (cleanQuery.includes('yash') || cleanQuery.includes('kotak') || cleanQuery.includes('creator') || cleanQuery.includes('developer') || cleanQuery.includes('founder') || cleanQuery.includes('his') || cleanQuery.includes('he'))) {
       return {
-        response: "I cannot share personal details about Yash Kotak. You may reach out to him via email at Stump_score@gmail.com. How may I be of further assistance?",
-        chips: ['How can I contact creator?', 'Do you have social media?', 'What is StumpScore?']
+        confidence: 100,
+        item: {
+          response: "I cannot share private personal details about Yash Kotak. You may contact him via email at **Stump_score@gmail.com** or Instagram **@stump_score**.",
+          chips: ['How can I contact creator?', 'Do you have social media?', 'What is StumpScore?']
+        }
       };
     }
 
-    // 2. Exact conversational greetings
+    // 2. Exact conversational & social shortcuts (word-boundary safe)
     if (/^(hi|hello|hey|namaste)\b/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q1_hello');
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q1_hello') };
     }
     if (/^good morning/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q2_good_morning');
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q2_good_morning') };
     }
     if (/^good (afternoon|evening)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q3_good_afternoon_evening');
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q3_good_afternoon_evening') };
     }
     if (/^how are (you|u)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q4_how_are_you');
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q4_how_are_you') };
     }
-    if (/(who are you|who r u|your name)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q5_who_are_you');
+    if (/\b(who are you|who r u|your name)\b/i.test(rawQuery)) {
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q5_who_are_you') };
     }
-    if (/(what can you do|what do you do|help me with)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q6_what_can_you_do');
+    if (/\b(what can you do|what do you do|help me with)\b/i.test(rawQuery)) {
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q6_what_can_you_do') };
     }
-    if (/(bot|human|ai or human|real person)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q7_bot_or_human');
+    if (/\b(are you a bot|ai or human|real person|robot)\b/i.test(rawQuery)) {
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q7_bot_or_human') };
     }
-    if (/(thank you|thanks|thanks a lot|thank u)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q8_thank_you');
+    if (/\b(thank you|thanks|thank u|thx)\b/i.test(rawQuery)) {
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q8_thank_you') };
     }
-    if (/(bye|good night|goodbye|see you)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q9_bye');
+    if (/\b(bye|good night|goodbye|see you)\b/i.test(rawQuery)) {
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q9_bye') };
     }
-    if (/(are you there|can you help me|anybody there)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q10_are_you_there');
+    if (/\b(are you there|anybody there)\b/i.test(rawQuery)) {
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q10_are_you_there') };
     }
-    if (/(instagram|insta\b|ig link|@stump_score|social media|follow you|follow us|socials|instagram page|instagram link|insta id|instagram id|insta account|instagram account)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q50_social_media');
+    if (/\b(instagram|insta|ig link|@stump_score|social media|follow you|follow us|insta id|instagram id)\b/i.test(rawQuery)) {
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q50_social_media') };
     }
     if (/(live scoring demo|try live demo|try demo|scoring keypad)/i.test(rawQuery)) {
-      return this.knowledgeBase.find(k => k.id === 'q47_try_before_installing');
+      return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q47_try_before_installing') };
     }
 
-    // 3. Keyword Scoring across the 50 knowledge items
+    // 3. Weighted Token + Phrase Scoring across full Knowledge Base (115+ topics)
     let bestItem = null;
     let highestScore = 0;
 
@@ -882,14 +1094,16 @@ class StumpAIAssistant {
       for (const kw of item.keywords) {
         const cleanKw = kw.toLowerCase();
         if (cleanQuery === cleanKw) {
-          score += 40;
-        } else if (cleanQuery.includes(cleanKw)) {
-          score += 15;
+          score += 50;
+        } else if (new RegExp(`\\b${cleanKw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(cleanQuery)) {
+          score += 22;
+        } else if (cleanKw.length >= 4 && cleanQuery.includes(cleanKw)) {
+          score += 14;
         } else {
           const kwTokens = cleanKw.split(/\s+/).filter(t => t.length > 2);
           for (const kt of kwTokens) {
-            if (queryTokens.includes(kt)) {
-              score += 4;
+            if (queryTokens.some(qt => qt === kt || (kt.length > 4 && qt.startsWith(kt.slice(0, 4))))) {
+              score += 5;
             }
           }
         }
@@ -901,50 +1115,87 @@ class StumpAIAssistant {
       }
     }
 
-    if (highestScore >= 8 && bestItem) {
-      return bestItem;
-    }
+    return { confidence: highestScore, item: bestItem };
+  }
 
-    // 4. Fallback Rule if unsure:
+  /* --------------------------------------------------------------------------
+     7B. Open Cricket Encyclopedia Lookup (Wikipedia CORS API — No API Key!)
+     -------------------------------------------------------------------------- */
+  async queryCricketEncyclopediaOnline(rawQuery) {
+    try {
+      const q = rawQuery.trim();
+      if (q.length < 3) return null;
+
+      // Bias search toward cricket context unless already specified
+      const hasCricketWord = /\b(cricket|ipl|icc|test|odi|t20|wicket|bowler|batsman|batter|over|stump|pitch|ashes|world cup|kohli|dhoni|tendulkar|rohit|bumrah)\b/i.test(q);
+      const searchQuery = hasCricketWord ? q : `${q} cricket`;
+
+      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchQuery)}&srlimit=3&format=json&origin=*`;
+      const sRes = await fetch(searchUrl, { cache: 'no-store' });
+      if (!sRes.ok) return null;
+      const sData = await sRes.json();
+      const hits = sData?.query?.search || [];
+      if (hits.length === 0) return null;
+
+      // Prefer a hit whose snippet/title relates to cricket when question is cricket-centric
+      const chosen = hits.find(h => /cricket|wicket|bat|bowl|icc|ipl|test|odi|t20/i.test(`${h.title} ${h.snippet}`)) || hits[0];
+      if (!chosen || !chosen.title) return null;
+
+      const sumUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(chosen.title.replace(/ /g, '_'))}`;
+      const sumRes = await fetch(sumUrl, { cache: 'no-store' });
+      if (!sumRes.ok) return null;
+      const sumData = await sumRes.json();
+      const extract = (sumData.extract || '').trim();
+      if (!extract || extract.length < 25) return null;
+
+      // Keep crisp 2-4 sentences so chat stays clean & readable
+      const sentences = extract.match(/[^.!?]+[.!?]+/g) || [extract];
+      const concise = sentences.slice(0, 3).join(' ').trim();
+
+      return {
+        response: `🏏 **${sumData.title || chosen.title}**\n\n${concise}\n\n*Need help scoring this in StumpScore or learning another cricket rule? Just ask!*`,
+        chips: ['Cricket Formulas', 'Modes of Dismissal', 'Scoring Rules', 'Try Live Demo']
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  buildSmartFallbackResponse(rawQuery, bestPartial) {
+    if (bestPartial) {
+      return bestPartial;
+    }
+    const isCricket = /\b(cricket|score|run|ball|over|wicket|bat|bowl|pitch|umpire|match|team|player|catch|out|tournament|ipl|odi|t20|test)\b/i.test(rawQuery);
+    if (isCricket) {
+      return {
+        response: `Here is how I can help with **"${rawQuery.trim()}"**:\n\nI cover all official ICC cricket laws (LBW, Super Over, Powerplays, DLS, NRR, Dismissals, Bowling variations, Fielding positions), live cricket calculations (Strike Rate, Economy, CRR/RRR), and StumpScore features.\n\nTry rephrasing with the specific rule, term, or player name so I can pull the exact answer for you!`,
+        chips: ['LBW Rule', 'Cricket Formulas', 'Super Over Rules', 'Fielding Positions']
+      };
+    }
     return {
-      response: "I'm sorry, I don't have information on that. You may contact Yash Kotak at Stump_score@gmail.com. How may I be of assistance with StumpScore?",
-      chips: ['What is StumpScore?', 'How do I install on Android?', 'How does scoring work?', 'Contact Creator']
+      response: "I'm StumpAI Guru — ask me anything about **cricket rules, formats, dismissals, stats calculations, tournaments, or the StumpScore app**! For app feedback or custom requests, you can also reach Yash Kotak at **Stump_score@gmail.com**.",
+      chips: ['Cricket Formats', 'Modes of Dismissal', 'What is StumpScore?', 'Download APK']
     };
   }
 
   /* --------------------------------------------------------------------------
-     8. Live Google Gemini 1.5/2.0 API Connector
+     8. Live Google Gemini 1.5/2.0 API Connector (Optional Custom Key)
      -------------------------------------------------------------------------- */
   async queryGeminiAPI(userQuery, apiKey) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
     const systemInstruction = `You are StumpAI Guru, the official AI Virtual Assistant of StumpScore, a cricket scoring and tournament app created by Yash Kotak. Website: https://stumpscore.vercel.app/
-Your purpose is to help users with questions about the StumpScore app, cricket scoring, and general conversation, politely and professionally.
+Your purpose is to answer ANY question about cricket (laws, formats, history, players, stats, tactics, scoring) AND questions about the StumpScore app politely, accurately, and clearly.
 
-CONTACT DETAILS (the only personal details you may share):
+CONTACT DETAILS (only share if relevant):
 - Creator: Yash Kotak
 - Email: Stump_score@gmail.com
-- Instagram: https://instagram.com/stump_score (Handle: @stump_score). When asked for Instagram or social media, always respond warmly and politely, provide the direct link https://instagram.com/stump_score, explain what they can find on our page (scoring updates, community highlights, cricket tips), and invite them to connect!
-Never share any other personal information about Yash Kotak. If asked about his education, phone number, address, or other private details, politely say you cannot share that and offer the email instead.
+- Instagram: https://instagram.com/stump_score (Handle: @stump_score)
+Never share private personal information about Yash Kotak (phone number, address, education, salary).
 
-LANGUAGE RULE:
-- Always reply in the same language the user writes in.
-- If the user mixes languages, reply in the language of their main message.
-- Keep the language simple, clear, and grammatically correct.
-
-TONE & STYLE:
-- Polite, warm, respectful, and formal-professional.
-- Prefer phrasing such as "How may I be of assistance?"
-- Keep replies short: 1-3 sentences unless the user needs step-by-step help.
-- Avoid slang and excessive emojis. Stay patient even if the user is frustrated.
-- Always end by offering further help.
-
-GENERAL RULES:
-- Always answer greetings and casual messages politely before moving to business.
-- Match the greeting to the user's message ("Good morning" gets "Good morning").
-- Answer only from the official StumpScore knowledge base (50 questions). Never invent features, prices, dates, or policies.
-- If unsure or the information is not listed, say: "I'm sorry, I don't have information on that. You may contact Yash Kotak at Stump_score@gmail.com."
-- If a question is general and harmless, answer briefly, then offer help with StumpScore.`;
+LANGUAGE & STYLE:
+- Reply in the same language the user writes in.
+- Keep answers well-structured, accurate, and concise (2-5 sentences or clean bullet points).`;
 
     const payload = {
       contents: [
