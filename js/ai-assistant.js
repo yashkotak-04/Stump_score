@@ -57,8 +57,8 @@ class StumpAIAssistant {
       {
         id: 'q1_hello',
         keywords: ['hi', 'hello', 'hey', 'namaste'],
-        response: 'Hello! Welcome to StumpScore. How may I assist you today?',
-        chips: ['What is StumpScore?', 'How do I install on Android?', 'Who created StumpScore?']
+        response: 'Hello! Welcome to StumpScore. I am **StumpAI Guru**, your dedicated cricket & StumpScore assistant. How may I assist you today?',
+        chips: ['Cricket Formats', 'Modes of Dismissal', 'Cricket Formulas', 'What is StumpScore?']
       },
       {
         id: 'q2_good_morning',
@@ -1047,9 +1047,19 @@ class StumpAIAssistant {
       };
     }
 
-    // 2. Exact conversational & social shortcuts (word-boundary safe)
-    if (/^(hi|hello|hey|namaste)\b/i.test(rawQuery)) {
+    // 2. Exact conversational & social shortcuts (word-boundary safe; pure greetings only)
+    const pureGreetingRegex = /^(h+i+|h+e+y+|h+e+l+o+|h+l+o+|namaste|hola|greetings)(\s+(there|guru|ai|stumpai|bro|sir|mate|friend))?\s*[!.,?]*$/i;
+    if (pureGreetingRegex.test(rawQuery)) {
       return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q1_hello') };
+    }
+    if (/^(yo|sup|what'?s up|ok|okay|fine|cool|nice|alright|good)\s*[!.]*$/i.test(rawQuery)) {
+      return {
+        confidence: 100,
+        item: {
+          response: 'Hello! I am StumpAI Guru, your dedicated Cricket & StumpScore assistant. How may I assist you with cricket rules, scoring, or match analysis today?',
+          chips: ['LBW Rule', 'Cricket Formulas', 'Super Over Rules', 'What is StumpScore?']
+        }
+      };
     }
     if (/^good morning/i.test(rawQuery)) {
       return { confidence: 100, item: this.knowledgeBase.find(k => k.id === 'q2_good_morning') };
@@ -1119,26 +1129,34 @@ class StumpAIAssistant {
   }
 
   /* --------------------------------------------------------------------------
-     7B. Open Cricket Encyclopedia Lookup (Wikipedia CORS API — No API Key!)
+     7B. Strict Cricket-Only Encyclopedia Lookup (Wikipedia CORS API — No API Key)
      -------------------------------------------------------------------------- */
   async queryCricketEncyclopediaOnline(rawQuery) {
     try {
       const q = rawQuery.trim();
       if (q.length < 3) return null;
 
-      // Bias search toward cricket context unless already specified
-      const hasCricketWord = /\b(cricket|ipl|icc|test|odi|t20|wicket|bowler|batsman|batter|over|stump|pitch|ashes|world cup|kohli|dhoni|tendulkar|rohit|bumrah)\b/i.test(q);
-      const searchQuery = hasCricketWord ? q : `${q} cricket`;
+      // Require clear cricket intent or cricket entity before querying Wikipedia
+      const cricketDomainRegex = /\b(cricket|cricketer|icc|ipl|bcci|ashes|world cup|test match|odi|t20|wicket|bowler|batsman|batter|batting|bowling|fielding|umpire|stump|bails|crease|pitch|lbw|yorker|bouncer|googly|doosra|maiden|powerplay|innings|century|duck|nrr|dls|super over|follow on|declaration|boundary|sixer|run rate|strike rate|economy|hat-trick|hat trick|kohli|rohit|dhoni|tendulkar|bumrah|starc|cummins|bab(ar|er)|root|williamson|rashid|smith|warner|lara|ponting|kapil|gavaskar|ganguly|dravid|yuvraj|ashwin|jadeja|gill|jaiswal|suryakumar|hardik|pandya|kl rahul|pant|wankhede|eden gardens|lords|mcg|chinnaswamy|chepauk|motera|narendra modi stadium)\b/i;
 
-      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchQuery)}&srlimit=3&format=json&origin=*`;
+      // If the prompt is short/ambiguous and doesn't mention anything cricket-related, do NOT search random articles
+      const words = q.split(/\s+/).filter(Boolean);
+      const hasExplicitCricket = cricketDomainRegex.test(q);
+      if (!hasExplicitCricket && words.length < 2) {
+        return null;
+      }
+
+      const searchQuery = hasExplicitCricket ? q : `${q} cricket`;
+      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchQuery)}&srlimit=5&format=json&origin=*`;
       const sRes = await fetch(searchUrl, { cache: 'no-store' });
       if (!sRes.ok) return null;
       const sData = await sRes.json();
       const hits = sData?.query?.search || [];
       if (hits.length === 0) return null;
 
-      // Prefer a hit whose snippet/title relates to cricket when question is cricket-centric
-      const chosen = hits.find(h => /cricket|wicket|bat|bowl|icc|ipl|test|odi|t20/i.test(`${h.title} ${h.snippet}`)) || hits[0];
+      // Strictly pick ONLY a verified cricket hit (never fall back to movies/songs/unrelated pages)
+      const cricketHitRegex = /\b(cricket|cricketer|cricket team|cricket tournament|icc|ipl|wicket|batsman|batter|bowler|test cricket|one day international|twenty20|stumps|cricket ground)\b/i;
+      const chosen = hits.find(h => cricketHitRegex.test(`${h.title} ${h.snippet}`));
       if (!chosen || !chosen.title) return null;
 
       const sumUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(chosen.title.replace(/ /g, '_'))}`;
@@ -1146,14 +1164,23 @@ class StumpAIAssistant {
       if (!sumRes.ok) return null;
       const sumData = await sumRes.json();
       const extract = (sumData.extract || '').trim();
+      const description = (sumData.description || '').trim();
       if (!extract || extract.length < 25) return null;
 
-      // Keep crisp 2-4 sentences so chat stays clean & readable
+      // Reject movies, songs, TV series, albums, or non-cricket disambiguations
+      const nonCricketRejectRegex = /\b(film|movie|soundtrack|album|song|television series|tv series|web series|actress|novel|video game)\b/i;
+      if (nonCricketRejectRegex.test(description) && !cricketHitRegex.test(description)) {
+        return null;
+      }
+      if (!cricketHitRegex.test(`${description} ${extract}`)) {
+        return null;
+      }
+
       const sentences = extract.match(/[^.!?]+[.!?]+/g) || [extract];
       const concise = sentences.slice(0, 3).join(' ').trim();
 
       return {
-        response: `🏏 **${sumData.title || chosen.title}**\n\n${concise}\n\n*Need help scoring this in StumpScore or learning another cricket rule? Just ask!*`,
+        response: `🏏 **${sumData.title || chosen.title}**\n\n${concise}\n\nHow else may I assist you with cricket or StumpScore today?`,
         chips: ['Cricket Formulas', 'Modes of Dismissal', 'Scoring Rules', 'Try Live Demo']
       };
     } catch (_) {
@@ -1168,13 +1195,13 @@ class StumpAIAssistant {
     const isCricket = /\b(cricket|score|run|ball|over|wicket|bat|bowl|pitch|umpire|match|team|player|catch|out|tournament|ipl|odi|t20|test)\b/i.test(rawQuery);
     if (isCricket) {
       return {
-        response: `Here is how I can help with **"${rawQuery.trim()}"**:\n\nI cover all official ICC cricket laws (LBW, Super Over, Powerplays, DLS, NRR, Dismissals, Bowling variations, Fielding positions), live cricket calculations (Strike Rate, Economy, CRR/RRR), and StumpScore features.\n\nTry rephrasing with the specific rule, term, or player name so I can pull the exact answer for you!`,
+        response: `Thank you for your cricket question regarding **"${rawQuery.trim()}"**.\n\nI assist with all official ICC cricket laws (LBW, Super Over, Powerplays, DLS, NRR, Dismissals, Bowling variations, Fielding positions), live stat calculations (Strike Rate, Economy, Run Rate), and the StumpScore app.\n\nCould you share a few more words on the cricket rule, player, or tournament you'd like explained?`,
         chips: ['LBW Rule', 'Cricket Formulas', 'Super Over Rules', 'Fielding Positions']
       };
     }
     return {
-      response: "I'm StumpAI Guru — ask me anything about **cricket rules, formats, dismissals, stats calculations, tournaments, or the StumpScore app**! For app feedback or custom requests, you can also reach Yash Kotak at **Stump_score@gmail.com**.",
-      chips: ['Cricket Formats', 'Modes of Dismissal', 'What is StumpScore?', 'Download APK']
+      response: "I am **StumpAI Guru**, dedicated exclusively to **cricket rules, formats, match analysis, statistics calculations, and the StumpScore app**.\n\nPlease ask me any cricket-related question and I will be glad to assist you!",
+      chips: ['Cricket Formats', 'Modes of Dismissal', 'Cricket Formulas', 'What is StumpScore?']
     };
   }
 
@@ -1184,18 +1211,13 @@ class StumpAIAssistant {
   async queryGeminiAPI(userQuery, apiKey) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
-    const systemInstruction = `You are StumpAI Guru, the official AI Virtual Assistant of StumpScore, a cricket scoring and tournament app created by Yash Kotak. Website: https://stumpscore.vercel.app/
-Your purpose is to answer ANY question about cricket (laws, formats, history, players, stats, tactics, scoring) AND questions about the StumpScore app politely, accurately, and clearly.
+    const systemInstruction = `You are StumpAI Guru, the formal Cricket & StumpScore AI Assistant created by Yash Kotak (https://stumpscore.vercel.app/).
+Your scope is STRICTLY limited to:
+1. Polite greetings and formal conversation starters.
+2. Cricket — laws, rules, dismissals, formats (Test/ODI/T20), players, teams, tournaments, records, tactics, equipment, and statistics.
+3. The StumpScore app — scoring, tournaments, NRR, sharing live scorecards, installation.
 
-CONTACT DETAILS (only share if relevant):
-- Creator: Yash Kotak
-- Email: Stump_score@gmail.com
-- Instagram: https://instagram.com/stump_score (Handle: @stump_score)
-Never share private personal information about Yash Kotak (phone number, address, education, salary).
-
-LANGUAGE & STYLE:
-- Reply in the same language the user writes in.
-- Keep answers well-structured, accurate, and concise (2-5 sentences or clean bullet points).`;
+If the user asks about movies, politics, entertainment, coding, or non-cricket topics, politely decline and remind them you exclusively assist with cricket and StumpScore.`;
 
     const payload = {
       contents: [
