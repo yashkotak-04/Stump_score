@@ -1,39 +1,59 @@
 /**
  * StumpScore — Live In-Browser Cricket Simulator with Equalizer Visualizer & Celebrations
- * Fully Optimized for Touchscreen Phones (Android & iOS WebKit) and Desktops
+ * Strictly Single-Tap Event Handling, Official 10-Wicket Limit, Target & Overs Enforcement
  */
 
-window.handleSimAction = function(action, val, event) {
-  if (event) {
-    if (typeof event.preventDefault === 'function') event.preventDefault();
-    if (typeof event.stopPropagation === 'function') event.stopPropagation();
-  }
-  if (!window.cricketSimulator) {
-    window.cricketSimulator = new CricketSimulator();
-  }
-  if (window.cricketSimulator) {
+if (typeof window !== 'undefined') {
+  window.handleSimAction = function (action, val, event) {
+    if (event) {
+      if (typeof event.preventDefault === 'function') event.preventDefault();
+      if (typeof event.stopPropagation === 'function') event.stopPropagation();
+    }
+    if (!window.cricketSimulator) {
+      window.cricketSimulator = new CricketSimulator();
+    }
     window.cricketSimulator.handleAction(action, val);
-  }
-};
+  };
+}
 
 class CricketSimulator {
   constructor() {
+    this.battingQueue = [
+      'S. Yadav',
+      'H. Pandya',
+      'R. Pant',
+      'R. Jadeja',
+      'A. Patel',
+      'K. Yadav',
+      'J. Bumrah',
+      'M. Siraj'
+    ];
+
     this.initialState = {
       teamA: 'India',
       teamB: 'Australia',
       totalRuns: 184,
       wickets: 4,
+      maxWickets: 10,
       ballsBowled: 110, // 18.2 overs
       oversLimit: 20,
+      target: 196,
+      nextBatterIndex: 0,
+      isFreeHit: false,
+      isCompleted: false,
+      resultTitle: '',
+      resultDetail: '',
       striker: { name: 'V. Kohli', runs: 82, balls: 53, isStriker: true },
       nonStriker: { name: 'R. Sharma', runs: 54, balls: 32, isStriker: false },
       partnership: { runs: 68, balls: 39 },
-      currentOver: ['1', '4', '0', '6', '1', 'W'],
+      currentOver: ['1', '4'], // 2 legal balls bowled in 19th over (18.2 ov)
       ballHistory: []
     };
 
     this.state = JSON.parse(JSON.stringify(this.initialState));
     this.audioCtx = null;
+    this.isBound = false;
+
     this.initElements();
     this.bindEvents();
     this.render();
@@ -50,8 +70,7 @@ class CricketSimulator {
       if (this.audioCtx && this.audioCtx.state === 'suspended') {
         this.audioCtx.resume();
       }
-    } catch (e) {
-      // Audio context error recovery
+    } catch (_) {
       this.audioCtx = null;
     }
   }
@@ -69,7 +88,7 @@ class CricketSimulator {
 
   spawnParticles(count = 12, emojis = ['✨', '🔥', '⚡', '⭐']) {
     const container = document.querySelector('.simulator-wrapper');
-    if (!container) return;
+    if (!container || typeof document.createElement !== 'function') return;
 
     for (let i = 0; i < count; i++) {
       const particle = document.createElement('span');
@@ -97,27 +116,34 @@ class CricketSimulator {
   }
 
   triggerCelebration(text, type = 'four') {
+    if (typeof document === 'undefined' || !document.querySelector) return;
     let popup = document.getElementById('sim-celebration-popup');
     if (!popup) {
-      popup = document.createElement('div');
-      popup.id = 'sim-celebration-popup';
-      popup.className = 'sim-celebration-popup';
       const container = document.querySelector('.simulator-wrapper');
-      if (container) container.appendChild(popup);
+      if (container) {
+        popup = document.createElement('div');
+        popup.id = 'sim-celebration-popup';
+        popup.className = 'sim-celebration-popup';
+        container.appendChild(popup);
+      }
     }
 
     if (popup) {
       popup.textContent = text;
-      popup.style.borderColor = type === 'six' ? 'var(--pitch-green)' : type === 'wicket' ? 'var(--wicket-red)' : 'var(--electric-blue)';
+      popup.style.borderColor =
+        type === 'six'
+          ? 'var(--pitch-green)'
+          : type === 'wicket'
+            ? 'var(--wicket-red)'
+            : 'var(--electric-blue)';
       popup.classList.add('is-active');
 
       clearTimeout(this.celebrationTimer);
       this.celebrationTimer = setTimeout(() => {
         popup.classList.remove('is-active');
-      }, 1000);
+      }, 1050);
     }
 
-    // Spawn particle burst
     if (type === 'six') {
       this.spawnParticles(14, ['🚀', '💥', '🔥', '⚡', '6️⃣', '✨']);
     } else if (type === 'four') {
@@ -128,7 +154,6 @@ class CricketSimulator {
       this.spawnParticles(6, ['✨', '⭐', '🏏']);
     }
 
-    // Score bounce FX
     if (this.scoreEl) {
       this.scoreEl.style.transform = 'scale(1.12)';
       setTimeout(() => {
@@ -149,8 +174,8 @@ class CricketSimulator {
         const osc = this.audioCtx.createOscillator();
         const gain = this.audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(587.33, now); // D5
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14); // A5
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
         gain.gain.setValueAtTime(0.28, now);
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
         osc.connect(gain);
@@ -206,15 +231,18 @@ class CricketSimulator {
         osc.start(now);
         osc.stop(now + 0.14);
       }
-    } catch (e) {
-      // Audio playback safely ignored if browser permissions policy prevents it
-    }
+    } catch (_) {}
   }
 
   initElements() {
+    if (typeof document === 'undefined') return;
+    this.controlsEl = document.querySelector('.sim-action-controls');
     this.scoreEl = document.getElementById('sim-score');
     this.oversEl = document.getElementById('sim-overs');
     this.crrEl = document.getElementById('sim-crr');
+    this.badgeEl = document.querySelector('#demo .pulse-badge');
+    this.targetTitleEl = document.querySelector('.sim-target-title');
+    this.targetDetailEl = document.querySelector('.sim-target-detail');
     this.partnershipEl = document.getElementById('sim-partnership');
     this.strikerNameEl = document.getElementById('sim-striker-name');
     this.strikerScoreEl = document.getElementById('sim-striker-score');
@@ -224,59 +252,137 @@ class CricketSimulator {
   }
 
   bindEvents() {
-    const actionBtns = document.querySelectorAll('[data-sim-action]');
-    actionBtns.forEach(btn => {
-      ['click', 'touchend'].forEach(evtType => {
-        btn.addEventListener(evtType, (e) => {
-          e.preventDefault();
-          const action = btn.getAttribute('data-sim-action');
-          const val = btn.getAttribute('data-sim-val');
-          this.handleAction(action, val);
-        }, { passive: false });
-      });
-    });
+    if (this.isBound || typeof document === 'undefined') return;
+    const container = document.querySelector('.sim-action-controls');
+    if (!container) return;
 
-    // Document-level event delegation fallback for clicks and mobile taps
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-sim-action], .sim-btn');
-      if (btn) {
-        const action = btn.getAttribute('data-sim-action');
-        const val = btn.getAttribute('data-sim-val');
-        if (action) {
-          e.preventDefault();
-          this.handleAction(action, val);
-        }
-      }
+    this.isBound = true;
+    // Single delegated click listener prevents mobile touchend+click or inline onclick double-firing
+    container.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sim-btn[data-sim-action]');
+      if (!btn || btn.disabled) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const action = btn.getAttribute('data-sim-action');
+      const val = btn.getAttribute('data-sim-val');
+      this.handleAction(action, val);
     });
   }
 
-  handleAction(action, val) {
-    // Only save snapshot for regular scoring actions (not for undo or reset)
-    if (action !== 'undo' && action !== 'reset') {
-      this.state.ballHistory.push(JSON.stringify({
-        teamA: this.state.teamA,
-        teamB: this.state.teamB,
-        totalRuns: this.state.totalRuns,
-        wickets: this.state.wickets,
-        ballsBowled: this.state.ballsBowled,
-        oversLimit: this.state.oversLimit,
-        striker: { ...this.state.striker },
-        nonStriker: { ...this.state.nonStriker },
-        partnership: { ...this.state.partnership },
-        currentOver: [...this.state.currentOver]
-      }));
+  saveSnapshot() {
+    const clone = { ...this.state };
+    delete clone.ballHistory;
+    clone.striker = { ...this.state.striker };
+    clone.nonStriker = { ...this.state.nonStriker };
+    clone.partnership = { ...this.state.partnership };
+    clone.currentOver = [...this.state.currentOver];
+    this.state.ballHistory.push(JSON.stringify(clone));
+  }
+
+  evaluateMatchStatus() {
+    const maxBalls = this.state.oversLimit * 6;
+    const targetRuns = this.state.target - 1;
+
+    if (this.state.totalRuns >= this.state.target) {
+      const wktsLeft = Math.max(0, this.state.maxWickets - this.state.wickets);
+      this.state.isCompleted = true;
+      this.state.resultTitle = `🏆 ${this.state.teamA.toUpperCase()} WON!`;
+      this.state.resultDetail = `${this.state.teamA} won by ${wktsLeft} wicket${wktsLeft === 1 ? '' : 's'}`;
+      this.triggerCelebration(`🏆 ${this.state.teamA.toUpperCase()} VICTORY!`, 'six');
+      return;
     }
 
+    if (this.state.wickets >= this.state.maxWickets) {
+      this.state.isCompleted = true;
+      if (this.state.totalRuns === targetRuns) {
+        this.state.resultTitle = '🤝 MATCH TIED!';
+        this.state.resultDetail = 'All Out — Scores level!';
+      } else {
+        const margin = targetRuns - this.state.totalRuns;
+        this.state.resultTitle = `🔴 ALL OUT (10 Wickets)`;
+        this.state.resultDetail = `${this.state.teamB} won by ${margin} run${margin === 1 ? '' : 's'}`;
+      }
+      this.triggerCelebration('🏏 INNINGS ALL OUT (10 Wkts)', 'wicket');
+      return;
+    }
+
+    if (this.state.ballsBowled >= maxBalls) {
+      this.state.isCompleted = true;
+      if (this.state.totalRuns === targetRuns) {
+        this.state.resultTitle = '🤝 MATCH TIED!';
+        this.state.resultDetail = `${this.state.oversLimit}.0 Overs Complete`;
+      } else {
+        const margin = targetRuns - this.state.totalRuns;
+        this.state.resultTitle = `🏁 ${this.state.oversLimit}.0 OVERS COMPLETE`;
+        this.state.resultDetail = `${this.state.teamB} won by ${margin} run${margin === 1 ? '' : 's'}`;
+      }
+      this.triggerCelebration('🏁 OVERS COMPLETED', 'four');
+      return;
+    }
+
+    this.state.isCompleted = false;
+    this.state.resultTitle = '';
+    this.state.resultDetail = '';
+  }
+
+  handleAction(action, val) {
+    if (!action) return;
+
+    if (action === 'undo') {
+      if (this.state.ballHistory && this.state.ballHistory.length > 0) {
+        const lastSaved = this.state.ballHistory.pop();
+        const restored = JSON.parse(lastSaved);
+        this.state = {
+          ...restored,
+          ballHistory: this.state.ballHistory
+        };
+        this.playSound('dot');
+        this.triggerCelebration('↩️ BALL UNDONE', 'four');
+        this.render();
+      }
+      return;
+    }
+
+    if (action === 'reset') {
+      this.state = JSON.parse(JSON.stringify(this.initialState));
+      this.state.ballHistory = [];
+      this.playSound('dot');
+      this.triggerCelebration('🔄 MATCH RESTARTED', 'four');
+      this.render();
+      return;
+    }
+
+    // Block all scoring once innings/match has finished (10 wickets, 20.0 overs, or target reached)
+    if (this.state.isCompleted) {
+      this.triggerCelebration('Match Finished! Tap Undo or Reset', 'wicket');
+      return;
+    }
+
+    if (action === 'wicket' && this.state.wickets >= this.state.maxWickets) {
+      this.evaluateMatchStatus();
+      this.render();
+      return;
+    }
+
+    this.saveSnapshot();
+
     if (action === 'run') {
-      const runs = parseInt(val, 10);
+      const runs = parseInt(val, 10) || 0;
+      const wasOverStart = this.state.ballsBowled % 6 === 0 && this.state.currentOver.length > 0;
+      if (wasOverStart) {
+        // Clear previous completed over extras only when a new over begins
+        this.state.currentOver = [];
+      }
+
       this.state.totalRuns += runs;
       this.state.ballsBowled += 1;
       this.state.striker.runs += runs;
       this.state.striker.balls += 1;
       this.state.partnership.runs += runs;
       this.state.partnership.balls += 1;
+      this.state.isFreeHit = false;
 
-      this.addBallToOver(runs.toString(), runs === 4 ? 'four' : runs === 6 ? 'six' : runs === 0 ? 'dot' : 'run');
+      this.addBallToOver(runs.toString());
 
       if (runs === 4) {
         this.playSound('four');
@@ -296,52 +402,73 @@ class CricketSimulator {
 
       if (this.state.ballsBowled % 6 === 0) {
         this.swapStrike();
-        this.state.currentOver = [];
       }
     } else if (action === 'wicket') {
+      const wasOverStart = this.state.ballsBowled % 6 === 0 && this.state.currentOver.length > 0;
+      if (wasOverStart) {
+        this.state.currentOver = [];
+      }
+
+      const wasFreeHit = this.state.isFreeHit;
       this.state.wickets += 1;
       this.state.ballsBowled += 1;
       this.state.striker.balls += 1;
       this.state.partnership.balls += 1;
+      this.state.isFreeHit = false;
 
-      this.addBallToOver('W', 'wicket');
+      this.addBallToOver('W');
       this.playSound('wicket');
-      this.triggerCelebration('🎯 WICKET FALLEN!', 'wicket');
 
-      this.state.striker = {
-        name: `Batter ${this.state.wickets + 2}`,
-        runs: 0,
-        balls: 0,
-        isStriker: true
-      };
+      if (this.state.wickets < this.state.maxWickets) {
+        const nextName =
+          this.battingQueue[this.state.nextBatterIndex] || `Batter ${this.state.wickets + 2}`;
+        this.state.nextBatterIndex += 1;
 
-      this.state.partnership = { runs: 0, balls: 0 };
+        this.triggerCelebration(
+          wasFreeHit ? '🏃 RUN OUT ON FREE HIT!' : '🎯 WICKET FALLEN!',
+          'wicket'
+        );
 
-      if (this.state.ballsBowled % 6 === 0) {
-        this.swapStrike();
-        this.state.currentOver = [];
+        this.state.striker = {
+          name: nextName,
+          runs: 0,
+          balls: 0,
+          isStriker: true
+        };
+        this.state.partnership = { runs: 0, balls: 0 };
+
+        if (this.state.ballsBowled % 6 === 0) {
+          this.swapStrike();
+        }
       }
     } else if (action === 'wide') {
       this.state.totalRuns += 1;
       this.state.partnership.runs += 1;
-      this.addBallToOver('Wd', 'extra');
+      this.addBallToOver('Wd');
       this.playSound('dot');
       this.triggerCelebration('⚡ WIDE BALL (+1 Extra)', 'four');
     } else if (action === 'noball') {
       this.state.totalRuns += 1;
       this.state.partnership.runs += 1;
-      this.addBallToOver('Nb', 'noball');
+      this.state.isFreeHit = true;
+      this.addBallToOver('Nb');
       this.playSound('four');
       this.triggerCelebration('⚡ NO BALL (+1 Extra & Free Hit!)', 'six');
     } else if (action === 'byes') {
       const runs = parseInt(val, 10) || 1;
+      const wasOverStart = this.state.ballsBowled % 6 === 0 && this.state.currentOver.length > 0;
+      if (wasOverStart) {
+        this.state.currentOver = [];
+      }
+
       this.state.totalRuns += runs;
       this.state.ballsBowled += 1;
       this.state.striker.balls += 1;
       this.state.partnership.runs += runs;
       this.state.partnership.balls += 1;
+      this.state.isFreeHit = false;
 
-      this.addBallToOver(`${runs}B`, 'byes');
+      this.addBallToOver(`${runs}B`);
       this.playSound('run');
       this.triggerCelebration(`🏃 BYES (+${runs} Run)`, 'four');
 
@@ -351,35 +478,18 @@ class CricketSimulator {
 
       if (this.state.ballsBowled % 6 === 0) {
         this.swapStrike();
-        this.state.currentOver = [];
       }
-    } else if (action === 'undo') {
-      if (this.state.ballHistory && this.state.ballHistory.length > 0) {
-        const lastSaved = this.state.ballHistory.pop();
-        const historyCopy = this.state.ballHistory;
-        const restored = JSON.parse(lastSaved);
-        this.state = {
-          ...restored,
-          ballHistory: historyCopy
-        };
-        this.playSound('dot');
-        this.triggerCelebration('↩️ BALL UNDONE', 'four');
-      }
-    } else if (action === 'reset') {
-      this.state = JSON.parse(JSON.stringify(this.initialState));
-      this.state.ballHistory = [];
-      this.playSound('dot');
-      this.triggerCelebration('🔄 MATCH RESTARTED', 'four');
     }
 
+    this.evaluateMatchStatus();
     this.render();
   }
 
-  addBallToOver(text, type) {
-    if (this.state.currentOver.length >= 6) {
-      this.state.currentOver = [];
-    }
+  addBallToOver(text) {
     this.state.currentOver.push(text);
+    if (this.state.currentOver.length > 10) {
+      this.state.currentOver = this.state.currentOver.slice(-10);
+    }
   }
 
   swapStrike() {
@@ -407,11 +517,11 @@ class CricketSimulator {
     const oversStr = this.formatOvers(this.state.ballsBowled);
     this.oversEl.textContent = `${oversStr} / ${this.state.oversLimit} ov`;
 
-    const decimalOvers = (Math.floor(this.state.ballsBowled / 6)) + (this.state.ballsBowled % 6) / 6.0;
+    const decimalOvers = Math.floor(this.state.ballsBowled / 6) + (this.state.ballsBowled % 6) / 6.0;
     const crr = decimalOvers > 0 ? (this.state.totalRuns / decimalOvers).toFixed(2) : '0.00';
     this.crrEl.textContent = `CRR: ${crr}`;
 
-    this.partnershipEl.textContent = `Stand: ${this.state.partnership.runs} (${this.state.partnership.balls}b)`;
+    this.partnershipEl.textContent = `🤝 Stand: ${this.state.partnership.runs} (${this.state.partnership.balls}b)`;
 
     this.strikerNameEl.textContent = `${this.state.striker.name} 🏏`;
     this.strikerScoreEl.textContent = `${this.state.striker.runs} (${this.state.striker.balls})`;
@@ -419,9 +529,31 @@ class CricketSimulator {
     this.nonStrikerNameEl.textContent = this.state.nonStriker.name;
     this.nonStrikerScoreEl.textContent = `${this.state.nonStriker.runs} (${this.state.nonStriker.balls})`;
 
+    if (this.targetTitleEl && this.targetDetailEl) {
+      if (this.state.isCompleted) {
+        this.targetTitleEl.textContent = this.state.resultTitle;
+        this.targetDetailEl.textContent = this.state.resultDetail;
+      } else {
+        const reqRuns = Math.max(0, this.state.target - this.state.totalRuns);
+        const remBalls = Math.max(0, this.state.oversLimit * 6 - this.state.ballsBowled);
+        this.targetTitleEl.textContent = `🎯 Target: ${this.state.target}`;
+        this.targetDetailEl.textContent = `Need ${reqRuns} run${reqRuns === 1 ? '' : 's'} in ${remBalls} ball${remBalls === 1 ? '' : 's'}`;
+      }
+    }
+
+    if (this.badgeEl) {
+      if (this.state.isCompleted) {
+        this.badgeEl.textContent = '🏁 MATCH FINISHED';
+      } else if (this.state.isFreeHit) {
+        this.badgeEl.textContent = '🔥 FREE HIT ACTIVE';
+      } else {
+        this.badgeEl.textContent = '🔴 SIMULATOR ACTIVE';
+      }
+    }
+
     if (this.overStripEl) {
       this.overStripEl.innerHTML = '';
-      this.state.currentOver.forEach(ball => {
+      this.state.currentOver.forEach((ball) => {
         const span = document.createElement('span');
         span.className = 'mockup-ball';
         if (ball === '4') span.classList.add('four');
@@ -434,9 +566,31 @@ class CricketSimulator {
         this.overStripEl.appendChild(span);
       });
     }
+
+    // Update disabled state on scoring buttons vs Undo/Reset
+    if (typeof document !== 'undefined') {
+      document.querySelectorAll('.sim-btn[data-sim-action]').forEach((btn) => {
+        const act = btn.getAttribute('data-sim-action');
+        if (act === 'reset') {
+          btn.disabled = false;
+        } else if (act === 'undo') {
+          btn.disabled = !this.state.ballHistory || this.state.ballHistory.length === 0;
+        } else {
+          btn.disabled = Boolean(this.state.isCompleted);
+        }
+      });
+    }
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  window.cricketSimulator = new CricketSimulator();
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.cricketSimulator) {
+      window.cricketSimulator = new CricketSimulator();
+    }
+  });
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { CricketSimulator };
+}

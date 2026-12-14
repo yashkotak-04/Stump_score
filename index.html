@@ -44,7 +44,7 @@
 
   <!-- Custom Stadium Design System & Components -->
   <link rel="stylesheet" href="css/style.css?v=4.2.0">
-  <link rel="stylesheet" href="css/components.css?v=4.2.0">
+  <link rel="stylesheet" href="css/components.css?v=4.3.0">
   <link rel="stylesheet" href="css/ai-assistant.css?v=2.8.0">
   <link rel="stylesheet" href="css/mobile-fixes.css?v=2.7.0">
 
@@ -510,58 +510,47 @@
 
             <!-- Simulator Action Controls Pad -->
             <div class="sim-action-controls">
-              <button type="button" class="sim-btn" data-sim-action="run" data-sim-val="0"
-                onclick="window.handleSimAction && window.handleSimAction('run', '0', event)">
+              <button type="button" class="sim-btn" data-sim-action="run" data-sim-val="0">
                 <span>0</span>
                 <span class="label">Dot Ball</span>
               </button>
-              <button type="button" class="sim-btn" data-sim-action="run" data-sim-val="1"
-                onclick="window.handleSimAction && window.handleSimAction('run', '1', event)">
+              <button type="button" class="sim-btn" data-sim-action="run" data-sim-val="1">
                 <span>1</span>
                 <span class="label">Single</span>
               </button>
-              <button type="button" class="sim-btn" data-sim-action="run" data-sim-val="2"
-                onclick="window.handleSimAction && window.handleSimAction('run', '2', event)">
+              <button type="button" class="sim-btn" data-sim-action="run" data-sim-val="2">
                 <span>2</span>
                 <span class="label">Double</span>
               </button>
-              <button type="button" class="sim-btn btn-four" data-sim-action="run" data-sim-val="4"
-                onclick="window.handleSimAction && window.handleSimAction('run', '4', event)">
+              <button type="button" class="sim-btn btn-four" data-sim-action="run" data-sim-val="4">
                 <span>4</span>
                 <span class="label">Boundary</span>
               </button>
-              <button type="button" class="sim-btn btn-six" data-sim-action="run" data-sim-val="6"
-                onclick="window.handleSimAction && window.handleSimAction('run', '6', event)">
+              <button type="button" class="sim-btn btn-six" data-sim-action="run" data-sim-val="6">
                 <span>6</span>
                 <span class="label">Sixer 🔥</span>
               </button>
-              <button type="button" class="sim-btn btn-wicket" data-sim-action="wicket"
-                onclick="window.handleSimAction && window.handleSimAction('wicket', null, event)">
+              <button type="button" class="sim-btn btn-wicket" data-sim-action="wicket">
                 <span>W</span>
                 <span class="label">Wicket ☝️</span>
               </button>
-              <button type="button" class="sim-btn btn-wide" data-sim-action="wide"
-                onclick="window.handleSimAction && window.handleSimAction('wide', null, event)">
+              <button type="button" class="sim-btn btn-wide" data-sim-action="wide">
                 <span>Wd</span>
                 <span class="label">Wide</span>
               </button>
-              <button type="button" class="sim-btn btn-noball" data-sim-action="noball"
-                onclick="window.handleSimAction && window.handleSimAction('noball', null, event)">
+              <button type="button" class="sim-btn btn-noball" data-sim-action="noball">
                 <span>Nb</span>
                 <span class="label">No Ball</span>
               </button>
-              <button type="button" class="sim-btn btn-byes" data-sim-action="byes" data-sim-val="1"
-                onclick="window.handleSimAction && window.handleSimAction('byes', '1', event)">
+              <button type="button" class="sim-btn btn-byes" data-sim-action="byes" data-sim-val="1">
                 <span>1B</span>
                 <span class="label">Byes</span>
               </button>
-              <button type="button" class="sim-btn btn-undo" data-sim-action="undo" title="Undo last ball"
-                onclick="window.handleSimAction && window.handleSimAction('undo', null, event)">
+              <button type="button" class="sim-btn btn-undo" data-sim-action="undo" title="Undo last ball">
                 <span>↩️</span>
                 <span class="label">Undo</span>
               </button>
-              <button type="button" class="sim-btn btn-reset" data-sim-action="reset" title="Reset match simulation"
-                onclick="window.handleSimAction && window.handleSimAction('reset', null, event)">
+              <button type="button" class="sim-btn btn-reset" data-sim-action="reset" title="Reset match simulation">
                 <span>🔄</span>
                 <span class="label">Reset</span>
               </button>
@@ -1558,7 +1547,7 @@
   </div>
 
   <!-- Application Logic & Live Cricket Simulator (Deferred for High Performance) -->
-  <script src="js/simulator.js?v=4.2.0" defer></script>
+  <script src="js/simulator.js?v=4.3.0" defer></script>
   <script src="js/live-matches.js?v=1.0.0" defer></script>
   <script src="js/app.js?v=4.2.0" defer></script>
   <script src="js/ai-assistant.js?v=3.1.0" defer></script>

@@ -1693,6 +1693,13 @@ a.btn-outline:hover svg {
   transform: scale(0.93);
 }
 
+.sim-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
 @media (max-width: 540px) {
   .sim-btn {
     padding: 8px 2px;
