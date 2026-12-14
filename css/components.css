@@ -334,64 +334,13 @@ a.btn-outline:hover svg {
    Hero Section & Platform Buttons
    ========================================================================== */
 .hero-section {
-  padding: clamp(20px, 3vw, 38px) 0 clamp(30px, 4vw, 52px);
+  padding: clamp(34px, 4.5vw, 56px) 0 clamp(46px, 5.5vw, 72px);
   position: relative;
   overflow: hidden;
 }
 
 .hero-section .container {
-  max-width: 1340px !important;
-}
-
-.hero-highlights-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  max-width: 590px;
-  margin-top: 18px;
-}
-
-@media (max-width: 575.98px) {
-  .hero-highlights-strip {
-    grid-template-columns: 1fr;
-    max-width: 360px;
-  }
-}
-
-.hero-highlight-chip {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  padding: 10px 12px;
-  text-align: left;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.hero-highlight-chip:hover {
-  border-color: rgba(0, 230, 118, 0.35);
-  transform: translateY(-2px);
-}
-
-[data-theme="light"] .hero-highlight-chip {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-}
-
-.hero-highlight-val {
-  font-family: var(--font-heading);
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.hero-highlight-sub {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  font-weight: 600;
-  margin-top: 2px;
+  max-width: 1280px !important;
 }
 
 .hero-grid {
@@ -423,12 +372,12 @@ a.btn-outline:hover svg {
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 4.4vw, 3.55rem);
+  font-size: clamp(2.15rem, 4.5vw, 3.6rem);
   font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   overflow-wrap: break-word;
   word-break: normal;
 }
@@ -438,12 +387,12 @@ a.btn-outline:hover svg {
 }
 
 .hero-subtitle {
-  font-size: clamp(0.95rem, 1.9vw, 1.08rem);
-  line-height: 1.54;
+  font-size: clamp(0.98rem, 2vw, 1.12rem);
+  line-height: 1.64;
   color: var(--text-secondary);
-  max-width: 575px;
+  max-width: 580px;
   width: 100%;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
   overflow-wrap: break-word;
   word-break: normal;
 }
@@ -456,8 +405,9 @@ a.btn-outline:hover svg {
 .hero-platform-btn-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 6px;
+  gap: 16px;
+  margin-top: 4px;
+  margin-bottom: 20px;
 }
 
 @media (max-width: 600px) {
@@ -478,9 +428,9 @@ a.btn-outline:hover svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
-  margin-top: 14px;
-  font-size: 0.88rem;
+  gap: 12px 22px;
+  margin-top: 4px;
+  font-size: 0.9rem;
   color: var(--text-muted);
 }
 
@@ -609,7 +559,7 @@ a.btn-outline:hover svg {
 
 .phone-mockup-frame {
   width: min(320px, 94vw);
-  height: 505px;
+  height: 555px;
   background: #020617;
   border-radius: 46px;
   padding: 12px;
@@ -650,7 +600,7 @@ a.btn-outline:hover svg {
 @media (max-width: 768px) {
   .phone-mockup-frame {
     transform: none !important;
-    height: 495px;
+    height: 535px;
   }
 }
 
@@ -826,10 +776,10 @@ a.btn-outline:hover svg {
 
 .mockup-over-strip {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   justify-content: center;
-  margin-top: 6px;
-  margin-bottom: 10px;
+  margin-top: 10px;
+  margin-bottom: 14px;
 }
 
 .mockup-ball {
