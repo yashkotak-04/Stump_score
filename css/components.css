@@ -334,9 +334,64 @@ a.btn-outline:hover svg {
    Hero Section & Platform Buttons
    ========================================================================== */
 .hero-section {
-  padding: clamp(36px, 5vw, 60px) 0 clamp(48px, 6vw, 80px);
+  padding: clamp(20px, 3vw, 38px) 0 clamp(30px, 4vw, 52px);
   position: relative;
   overflow: hidden;
+}
+
+.hero-section .container {
+  max-width: 1340px !important;
+}
+
+.hero-highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 590px;
+  margin-top: 18px;
+}
+
+@media (max-width: 575.98px) {
+  .hero-highlights-strip {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+}
+
+.hero-highlight-chip {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-highlight-chip:hover {
+  border-color: rgba(0, 230, 118, 0.35);
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .hero-highlight-chip {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.hero-highlight-val {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.hero-highlight-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
 }
 
 .hero-grid {
@@ -357,7 +412,7 @@ a.btn-outline:hover svg {
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 @media (max-width: 1020px) {
@@ -368,11 +423,12 @@ a.btn-outline:hover svg {
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.55rem);
   font-weight: 900;
-  line-height: 1.12;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--text-primary);
+  margin-bottom: 12px;
   overflow-wrap: break-word;
   word-break: normal;
 }
@@ -382,11 +438,12 @@ a.btn-outline:hover svg {
 }
 
 .hero-subtitle {
-  font-size: clamp(0.96rem, 2.2vw, 1.16rem);
-  line-height: 1.65;
+  font-size: clamp(0.95rem, 1.9vw, 1.08rem);
+  line-height: 1.54;
   color: var(--text-secondary);
-  max-width: 600px;
+  max-width: 575px;
   width: 100%;
+  margin-bottom: 18px;
   overflow-wrap: break-word;
   word-break: normal;
 }
@@ -421,9 +478,9 @@ a.btn-outline:hover svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
-  margin-top: 10px;
-  font-size: 0.9rem;
+  gap: 10px 16px;
+  margin-top: 14px;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
@@ -552,7 +609,7 @@ a.btn-outline:hover svg {
 
 .phone-mockup-frame {
   width: min(320px, 94vw);
-  height: 620px;
+  height: 505px;
   background: #020617;
   border-radius: 46px;
   padding: 12px;
@@ -593,7 +650,7 @@ a.btn-outline:hover svg {
 @media (max-width: 768px) {
   .phone-mockup-frame {
     transform: none !important;
-    height: 580px;
+    height: 495px;
   }
 }
 
@@ -771,7 +828,7 @@ a.btn-outline:hover svg {
   display: flex;
   gap: 6px;
   justify-content: center;
-  margin-top: auto;
+  margin-top: 6px;
   margin-bottom: 10px;
 }
 
